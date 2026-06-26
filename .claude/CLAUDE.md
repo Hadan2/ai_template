@@ -9,6 +9,7 @@
 |------|------|
 | `.claude/rules/ai-behavior.md` | 답변 지침, 코드 기반 추론, 검증·디버깅 규칙 |
 | `.claude/rules/coding-rules.md` | 아키텍처·패턴·안티패턴 (프로젝트별로 채움) |
+| `.claude/rules/commit-convention.md` | 커밋 메시지 형식·절차 (AI는 메시지만 작성, commit은 사용자) |
 
 ## 선택 참조 문서 (트리거 키워드 포함 시에만 읽음)
 

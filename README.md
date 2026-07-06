@@ -21,7 +21,7 @@ AI 코딩 에이전트(Claude Code 등)와 작업할 때 반복되는 고통 —
 2. `docs/FILL-GUIDE.md`를 읽고 순서대로 채운다.
 3. `.claude/hooks/check-docs-sync.sh`와 `.codex/hooks/check-docs-sync.ps1`의 코드 확장자 정규식을 프로젝트 언어에 맞춘다.
 4. `git init` + 첫 커밋(Stop hook이 git 위에서 작동).
-5. Codex에서 프로젝트를 trusted로 열고 `.codex/hooks.json` hook 실행을 승인한다. 실행되지 않는 환경에서는 `AGENTS.md`의 수동 체크 절차를 따른다.
+5. Codex에서 프로젝트를 trusted로 열고 `.codex/hooks.json` hook을 승인한다(구체 절차: `AGENTS.md`의 "Codex hook 활성화 절차" — `~/.codex/config.toml` trust 등록 + `/hooks` 개별 승인, `.ps1` 수정 시 재승인 필요). 실행되지 않는 환경에서는 `AGENTS.md`의 수동 체크 절차를 따른다.
 
 ## 설계 원칙
 

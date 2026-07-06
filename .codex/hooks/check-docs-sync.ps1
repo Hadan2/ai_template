@@ -8,7 +8,16 @@ $ErrorActionPreference = "SilentlyContinue"
 # Project-specific setting
 $CodeExt = '\.(c|cc|cpp|h|hpp|cs|java|kt|go|rs|py|rb|js|jsx|ts|tsx|swift|m|mm|php|scala|xaml)$'
 
-try { [Console]::In.ReadToEnd() | Out-Null } catch { }
+# Read the Stop-event JSON from stdin. If Codex already forced a continuation
+# (stop_hook_active = true), don't block again -- let the turn end to avoid loops.
+$stdin = ""
+try { $stdin = [Console]::In.ReadToEnd() } catch { }
+if (-not [string]::IsNullOrWhiteSpace($stdin)) {
+    try {
+        $payload = $stdin | ConvertFrom-Json
+        if ($payload.stop_hook_active) { exit 0 }
+    } catch { }
+}
 
 git rev-parse --is-inside-work-tree *> $null
 if ($LASTEXITCODE -ne 0) { exit 0 }

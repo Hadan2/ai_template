@@ -19,7 +19,7 @@
 
 ## 프로젝트 문서 (역할별 분리 — 필요한 역할만 로드)
 
-> 전체 지도: `docs/README.md`. 문서는 **guide(설명) / code(코드맵) / edges(연관·소유권) / reference / analysis / plan**으로 역할 분리.
+> 전체 지도: `docs/README.md`. 문서는 **guide(설명) / code(코드맵) / edges(연관·소유권) / verification(검증) / reference / analysis / plan**으로 역할 분리.
 > **자연어 이해는 guide만, 코드 수정은 code만 로드**해 토큰을 아낀다.
 
 | 상황 | 읽을 문서 |
@@ -27,6 +27,7 @@
 | 프로젝트 개요/목적 | `docs/projects/{{PROJECT}}/guide/overview.md` |
 | **코드 수정/탐색** | `docs/projects/{{PROJECT}}/code/{{PROJECT}}.code.md` |
 | **코드 수정 전 연관·소유권 확인 ★필수★** | `docs/projects/{{PROJECT}}/code/{{PROJECT}}.edges.md` |
+| 코드 변경 후 검증 | `docs/projects/{{PROJECT}}/verification/verification.md` |
 | 코드 변경 후 문서 갱신 | `{{PROJECT}}.code.md` 역방향 매핑 → `/update-docs` 스킬 |
 
 ## 문서 파일명 규칙

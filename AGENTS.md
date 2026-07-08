@@ -19,6 +19,7 @@ Codex는 먼저 원본을 읽고 그 안의 필수/선택 참조 규칙을 따�
 - 설명(자연어): `docs/projects/{{PROJECT}}/guide/*.md`
 - 코드 수정/탐색: `docs/projects/{{PROJECT}}/code/{{PROJECT}}.code.md`
 - 코드 수정 전 연관·소유권: `docs/projects/{{PROJECT}}/code/{{PROJECT}}.edges.md`
+- 코드 변경 후 검증: `docs/projects/{{PROJECT}}/verification/verification.md`
 - 외부 규격: `docs/projects/{{PROJECT}}/reference/*.md`
 
 > 자연어 이해는 guide만, 코드 수정은 code만 로드해 토큰 낭비를 줄인다.

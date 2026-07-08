@@ -22,9 +22,9 @@ fi
 toplevel="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 [ -n "$toplevel" ] && cd "$toplevel"
 
-# working tree + staged 변경(추적 파일의 수정/삭제 + staged 신규). untracked는 제외:
-# 임시 산출물·로그가 매번 권유를 띄우는 노이즈를 막기 위함. (커밋 대상은 보통 추적 파일)
-changed="$(git status --porcelain --untracked-files=no 2>/dev/null)"
+# working tree + staged + untracked 변경.
+# 새 문서/소스 파일도 커밋 제안에 포함한다. 임시 산출물·로그 노이즈는 .gitignore로 제외한다.
+changed="$(git status --porcelain 2>/dev/null)"
 [ -z "$changed" ] && exit 0
 
 # ── 루프 방지(스탬프) ─────────────────────────────────────────────────────────

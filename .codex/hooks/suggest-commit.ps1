@@ -1,4 +1,4 @@
-# Stop hook: tracked uncommitted changes -> remind Codex to suggest commit messages.
+# Stop hook: uncommitted changes -> remind Codex to suggest commit messages.
 # This mirrors .claude/hooks/suggest-commit.sh for Codex project-local hooks.
 
 $ErrorActionPreference = "SilentlyContinue"
@@ -21,8 +21,10 @@ $topLevel = (git rev-parse --show-toplevel 2>$null)
 if ([string]::IsNullOrWhiteSpace($topLevel)) { exit 0 }
 Set-Location $topLevel
 
-# Match the Claude hook: ignore untracked files to avoid noisy temp/log artifacts.
-$changed = @(git status --porcelain --untracked-files=no 2>$null)
+# Include untracked files so newly-created docs or source files are not omitted
+# from the commit suggestion. Repositories should use .gitignore for noisy
+# generated artifacts and logs.
+$changed = @(git status --porcelain 2>$null)
 if ($changed.Count -eq 0) { exit 0 }
 
 $sigLines = @(
@@ -53,7 +55,7 @@ if ((Test-Path $stampFile) -and ((Get-Content -Raw $stampFile) -eq $sig)) {
 
 Set-Content -Path $stampFile -Value $sig -NoNewline
 
-[Console]::Error.WriteLine("[suggest-commit] There are $($changed.Count) tracked uncommitted changes. If the work is complete, suggest commit messages.")
+[Console]::Error.WriteLine("[suggest-commit] There are $($changed.Count) uncommitted changes. If the work is complete, suggest commit messages.")
 [Console]::Error.WriteLine("Changed files:")
 foreach ($line in $changed) {
     [Console]::Error.WriteLine("  $line")

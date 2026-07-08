@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Docs"
+  short_description: "Sync docs after code behavior changes."
+  default_prompt: "Use $update-docs to synchronize repository docs after code changes."

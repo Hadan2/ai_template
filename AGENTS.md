@@ -26,7 +26,7 @@ Codex는 먼저 원본을 읽고 그 안의 필수/선택 참조 규칙을 따�
 ## Codex 어댑터 규칙
 
 - `.claude/` 폴더는 Codex가 자동으로 읽지 않는다. 위 경로를 명시적으로 읽어야 한다.
-- Claude Code의 `/update-docs` 등 슬래시 명령은 Codex에서 자동 발동하지 않는다. 같은 요청을 받으면 해당 `.claude/skills/*/SKILL.md`를 직접 읽고 절차를 수행한다.
+- Claude Code의 `/update-docs` 등 슬래시 명령은 Codex에서 자동 발동하지 않는다. Codex 자동 인식용 스킬은 `.agents/skills/*/SKILL.md`에 얇은 래퍼로 두고, 래퍼는 같은 이름의 `.claude/skills/*/SKILL.md`를 원본으로 읽어 절차를 수행한다. 원본 절차를 바꿀 때는 `.claude/skills/*/SKILL.md`만 수정한다.
 - Claude Code의 Stop hook(check-docs-sync / suggest-commit)은 Codex에서 자동 실행된다고 가정하지 않는다. Codex용 프로젝트 hook은 `.codex/hooks.json`에 별도로 둔다. **프로젝트-로컬 hook은 프로젝트가 trusted이고 각 hook을 승인해야만 실행된다**(아래 활성화 절차 참조). hook이 실행되지 않는 환경에서는 작업 종료 전 아래 수동 체크를 수행한다.
   - 코드 수정이 있으면 `git status --porcelain`으로 변경 파일을 확인한다.
   - 동작·구조·규약이 바뀌었으면 `.claude/skills/update-docs/SKILL.md` 절차로 문서를 갱신한다.

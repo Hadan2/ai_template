@@ -1,0 +1,23 @@
+# AI는 커밋 메시지만 제안하고 실제 저장소 기록·원격 반영은 사용자가 수행한다.
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "forbidden",
+    justification = "AI는 커밋 메시지만 제안합니다. git commit은 사용자가 직접 실행하세요.",
+    match = [
+        "git commit",
+        "git commit -m test",
+        "git commit --amend",
+    ],
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "원격 저장소 반영은 사용자가 직접 실행하세요.",
+    match = [
+        "git push",
+        "git push origin main",
+        "git push --force-with-lease",
+    ],
+)

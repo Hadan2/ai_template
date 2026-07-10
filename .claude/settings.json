@@ -1,6 +1,10 @@
 {
   "permissions": {
-    "allow": []
+    "allow": [],
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
   },
   "hooks": {
     "Stop": [
@@ -8,17 +12,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/check-docs-sync.sh",
-            "timeout": 15
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/suggest-commit.sh",
-            "timeout": 15
+            "command": "bash -lc 'bash \"$(git rev-parse --show-toplevel)/.claude/hooks/finish-check.sh\"'",
+            "timeout": 30
           }
         ]
       }

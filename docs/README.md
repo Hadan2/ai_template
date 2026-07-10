@@ -13,10 +13,11 @@
 | **검증(Verification)** | 자동/수동 검증 명령·성공 기준·검증 불가 보고 규칙 | △ | `projects/<p>/verification/verification.md` |
 | **도메인 레퍼런스** | 외부 규격·인터페이스 사실(API/프로토콜/포맷) | △ | `projects/<p>/reference/`, `reference/` |
 | **분석/리포트** | 특정 시점 측정·디버깅·버그 진단 | △ | `projects/<p>/analysis/`, `reports/` |
-| **계획(Plan)** | 진행 중 작업·백로그·리팩토링 후보 | △ | `plan/` |
+| **계획(Plan)** | `plan` skill의 착수 합의 산출물(`plan/{{feature}}.md`) + 진행 중 작업·백로그·리팩토링 후보 | △ | `plan/` |
 | **아키텍처 설계(Design)** | 횡단 **확정** 아키텍처 설계서 | △ | `design/` |
 
 > **분리 기준**: 확정 아키텍처=design, 할 일=plan, 버그/측정 진단=analysis. 섞지 않는다.
+> plan/ 안에서도 착수 합의 산출물(`{{feature}}.md`, `plan` skill이 생성)과 백로그성 메모는 파일로 구분한다.
 
 ## 폴더 구조
 ```

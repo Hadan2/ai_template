@@ -79,5 +79,5 @@ description: |
 - .claude/skills/prepare-commit/SKILL.md: 커밋 메시지 준비 절차 추가
 
 제거
-- .claude/hooks/suggest-commit.sh: 개별 커밋 리마인더를 통합 hook으로 대체
+- 개별 커밋 리마인더 hook: 통합 finish-check hook으로 대체
 ```

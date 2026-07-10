@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review"
+  short_description: "Self-review a change before committing."
+  default_prompt: "Use $review to self-check regression, scope, and ownership before prepare-commit."

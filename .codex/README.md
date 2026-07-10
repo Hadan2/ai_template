@@ -2,6 +2,12 @@
 
 공통 규칙 원본은 루트 `AGENTS.md`다. `.codex/`에는 Codex에서만 필요한 hook·명령 정책을 둔다.
 
+## Skill 발견
+
+Codex용 skill은 `.agents/skills/*/SKILL.md`에 얇은 래퍼로 노출된다: `plan`·`review`·`update-docs`·`prepare-commit`.
+각 래퍼는 절차를 복제하지 않고 같은 이름의 `.claude/skills/*/SKILL.md`를 원본으로 읽어 수행한다.
+`$plan`·`$review`·`$update-docs`·`$prepare-commit`로 명시 호출하며, 원본 절차를 바꿀 때는 `.claude/skills/*`만 수정한다.
+
 ## 프로젝트 hook 활성화
 
 프로젝트 로컬 `.codex/hooks.json`은 다음 조건을 모두 만족해야 실행된다.

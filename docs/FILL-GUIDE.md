@@ -51,6 +51,10 @@ AI에게 코드 작업을 시킬 때 반복되는 3가지 고통을 **문서·ho
 - 외부 시스템/실물/계정이 필요한 검증은 누가 어떤 신호(로그·화면·응답)로 확인하는지 적는다.
 - `verify`/`run` skill을 추가하는 프로젝트에서는 이 문서의 적용 가능한 명령을 Unit → Integration → App(E2E) 순서로 읽어 실행하게 한다.
 
+### ⑦-b plan / review skill — 채울 것 없음(인용 골격)
+- `plan`·`review` skill은 `edges.md`·`verification.md`를 **인용**해 동작하므로 별도로 채우지 않는다.
+- 그 두 문서만 잘 채우면 plan/review는 그대로 작동한다. plan 산출물은 `docs/plan/{{feature}}.md`(소문자 kebab-case)에 쌓인다.
+
 ### ⑧ 필수 코딩 규칙과 상세 근거
 - 반드시 지킬 짧은 결론은 `AGENTS.md`의 "필수 코딩 규칙"에 적는다.
 - 이유·올바른 예시·실패 사례가 필요할 때만 `.claude/rules/coding-rules.md`를 채운다.
@@ -69,8 +73,12 @@ AI에게 코드 작업을 시킬 때 반복되는 3가지 고통을 **문서·ho
 
 ## 3. 일상 사용법 (다 채운 뒤)
 
+- **기본은 "X 해줘"만.** 워크플로우는 규모에 맞춰 탄다. 작은 변경은 `구현 → 해당 계층 verify → 커밋 제안`이면 충분하고, plan·review는 조건이 맞을 때 AI가 제안하거나 사용자가 부를 때만 돈다.
+- **조절 손잡이**: 더 하려면 `/plan`·`/review`로 앞당기고, 덜 하려면 "계획 없이 바로"·"테스트 스킵"처럼 말로 끈다(이유 있는 생략은 사유 한 줄과 함께 허용).
+- **착수 계획**: 여러 파일·새 기능·외부 인터페이스 변경이면 `plan` skill이 edges·verification을 인용해 `docs/plan/{{feature}}.md`로 합의를 고정한다.
 - **기능 추가/수정**: "X 해줘"만. AI가 수정 전 edges.md를 보고 연관/소유권을 챙긴다. 새 연관을 발견하면 edges.md에 추가하게 한다.
 - **버그 점검**: "D 버그 점검해줘". 코드로 범인이 안 잡히면 AI가 단정 않고 로그를 심어 요청한다.
+- **커밋 전 자기점검**: 비자명한 변경은 `review` skill이 verify 결과·edges C표·plan 수용기준으로 회귀·범위·소유권을 점검한다(발견만, 수정 시 해당 계층 재검증).
 - **검증**: 코드 변경 후 AI가 `verification/verification.md`에서 적용 가능한 Unit → Integration → App(E2E) 명령과 수동 확인을 찾아 수행·보고한다. 미정의 계층은 통과로 간주하지 않는다.
 - **문서화**: 코드가 바뀌고 문서가 안 바뀌면 `finish-check`가 리마인드 → `update-docs` skill.
 - **커밋 메시지**: 작업이 일단락되면 같은 hook이 다음 순서로 `prepare-commit` skill을 안내한다. AI는 실제 커밋을 실행하지 않는다.

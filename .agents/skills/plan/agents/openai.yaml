@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan"
+  short_description: "Fix a change plan before writing code."
+  default_prompt: "Use $plan to fix intent, edges, and acceptance criteria into docs/plan before implementing."

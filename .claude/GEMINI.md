@@ -27,7 +27,7 @@
 ## Gemini 어댑터 규칙
 
 - `.claude/` 폴더는 Gemini가 자동으로 읽지 않는다. 위 경로를 명시적으로 읽어야 한다.
-- Claude Code의 `/update-docs`·`/prepare-commit` 슬래시 명령은 Gemini에서 자동 발동하지 않는다. 같은 작업이 필요하면 해당 `.claude/skills/*/SKILL.md`를 직접 읽고 절차를 수행한다.
+- Claude Code의 `/plan`·`/review`·`/update-docs`·`/prepare-commit` 슬래시 명령은 Gemini에서 자동 발동하지 않는다. 같은 작업이 필요하면 해당 `.claude/skills/*/SKILL.md`를 직접 읽고 절차를 수행한다. (`review`는 하네스 내장 도구 없이 자립 절차만 수행한다.)
 - Claude Code와 Codex의 `finish-check` Stop hook은 Gemini에서 자동 실행된다고 가정하지 않는다. 작업 종료 전 아래 수동 체크를 수행한다.
   - 코드 수정이 있으면 `git status --porcelain`으로 변경 파일을 확인한다.
   - 동작·구조·규약이 바뀌었으면 `.claude/skills/update-docs/SKILL.md` 절차로 문서를 갱신한다.

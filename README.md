@@ -9,7 +9,7 @@ AI 코딩 에이전트(Claude Code 등)와 작업할 때 반복되는 고통 —
 | `AGENTS.md` | Claude Code와 Codex가 공유하는 공통 규칙 원본(150줄 이하 유지) |
 | `.claude/CLAUDE.md` | `AGENTS.md` import + Claude Code 전용 어댑터 |
 | `.claude/rules/` | 코드 경로에 따라 로드되는 상세 근거·예시 |
-| `.claude/skills/` | `update-docs`·`prepare-commit` 반복 작업 절차의 원본 |
+| `.claude/skills/` | `plan`·`review`·`update-docs`·`prepare-commit` 반복 작업 절차의 원본 |
 | `.agents/skills/` | Codex가 공통 skill을 발견하기 위한 얇은 래퍼 |
 | `.claude/hooks/finish-check.sh` | 문서 검토 → 커밋 제안을 순서대로 알리는 Stop hook |
 | `.codex/hooks.json` | Codex 프로젝트 로컬 Stop hook 설정 |

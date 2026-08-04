@@ -1,4 +1,4 @@
 interface:
-  display_name: "Update Docs"
-  short_description: "Sync docs after code behavior changes."
-  default_prompt: "Use $update-docs to synchronize repository docs after code changes."
+  display_name: "문서 갱신"
+  short_description: "코드 동작이 바뀐 뒤 문서를 동기화한다."
+  default_prompt: "$update-docs로 코드 변경에 영향받는 저장소 문서를 동기화한다."

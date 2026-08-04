@@ -12,7 +12,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash -lc 'bash \"$(git rev-parse --show-toplevel)/.claude/hooks/finish-check.sh\"'",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.agents/hooks/finish-check.mjs\"",
             "timeout": 30
           }
         ]

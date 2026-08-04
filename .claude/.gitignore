@@ -1,2 +1,2 @@
-# finish-check Stop hook의 루프 방지용 스탬프 캐시. 버전관리 대상 아님.
-.cache/
+# 로컬 전용 설정. 공유 설정은 settings.json에 둔다.
+settings.local.json

@@ -9,7 +9,7 @@
 |------|------|:--:|------|
 | **설명(Guide)** | 목적·동작원리·기술스택·데이터흐름. **자연어만** | ❌ | `projects/<p>/guide/` |
 | **코드맵(CodeMap)** | 기능→파일/클래스/메서드, 구조체, 배치규칙 | ✅ | `projects/<p>/code/<p>.code.md` |
-| **엣지맵(Edges)** | 연관 엣지·외부 소유 데이터 경계·의미론적 충돌 | ✅ | `projects/<p>/code/<p>.edges.md` |
+| **엣지맵(Edges)** | 연관 엣지·데이터 소유권 경계·의미론적 충돌 | ✅ | `projects/<p>/code/<p>.edges.md` |
 | **검증(Verification)** | 자동/수동 검증 명령·성공 기준·검증 불가 보고 규칙 | △ | `projects/<p>/verification/verification.md` |
 | **도메인 레퍼런스** | 외부 규격·인터페이스 사실(API/프로토콜/포맷) | △ | `projects/<p>/reference/`, `reference/` |
 | **분석/리포트** | 특정 시점 측정·디버깅·버그 진단 | △ | `projects/<p>/analysis/`, `reports/` |
@@ -24,6 +24,7 @@
 docs/
   README.md                ← 이 파일
   FILL-GUIDE.md            ← 템플릿 채우는 법 (최초 1회 읽고 지워도 됨)
+  coding-rules.md          ← 필수 코딩 규칙의 상세 근거·예시 (없으면 삭제 가능)
   projects/<p>/
     guide/      설명(자연어)
     code/       <p>.code.md(코드맵) + <p>.edges.md(연관·소유권)

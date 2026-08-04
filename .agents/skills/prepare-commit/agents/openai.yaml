@@ -1,5 +1,4 @@
 interface:
-  display_name: "Prepare Commit"
-  short_description: "Prepare commit messages without committing."
-  default_prompt: "Use $prepare-commit to propose commit messages for only the current task's changes."
-
+  display_name: "커밋 준비"
+  short_description: "커밋하지 않고 커밋 메시지만 준비한다."
+  default_prompt: "$prepare-commit으로 이번 작업분의 커밋 메시지만 제안한다."

@@ -1,16 +1,92 @@
 ---
 name: prepare-commit
-description: "Prepare copy-pasteable commit messages for only the current task's changes without running git commit or push. Use for $prepare-commit, commit message requests, commit suggestions, and completion reminders."
+description: |
+  미커밋 변경에서 이번 작업분만 골라 커밋 단위를 판단하고, 저장소 규약에 맞는 커밋 메시지를 작성해 커밋한다.
+  push는 사용자가 요청할 때만 한다.
+  트리거: prepare-commit 호출, "커밋 메시지", "커밋 제안", 작업 종료 시 커밋 메시지 준비 요청.
 ---
 
-# Prepare Commit
+# prepare-commit — 커밋 메시지 준비
 
-This is the Codex-discoverable wrapper for the shared commit preparation workflow.
+> 이 파일이 prepare-commit 절차의 **원본**이다. 하네스별 skill 파일은 이 문서를 읽어 수행만 한다.
 
-When this skill triggers:
+## 핵심 원칙
 
-1. Read `.claude/skills/prepare-commit/SKILL.md` completely.
-2. Treat that file as the source of truth.
-3. Follow its procedure exactly and analyze only changes made in the current task.
-4. Never run `git commit` or `git push`.
-5. Do not duplicate the workflow here. Update only the Claude skill source when the procedure changes.
+- AI는 `git commit`을 직접 실행한다. `git push`는 사용자가 명시적으로 요청할 때만 한다.
+- 커밋 전에 **무엇을 어떤 메시지로 커밋할지 먼저 보고**한다. 사용자가 중단시킬 여지를 남긴다.
+- 이번 세션에서 **자신이 수정한 파일과 관심사만** 대상으로 한다.
+- 다른 AI·에디터·외부 도구의 변경은 사용자가 명시적으로 요청하지 않으면 읽어 요약하지 않는다.
+- `Co-Authored-By` 같은 AI 작성자 트레일러와 별도 작성자 표기를 넣지 않는다.
+- 메시지는 사용자가 그대로 복사할 수 있는 코드블록으로 제시한다.
+
+## 절차
+
+### 1. 변경 집합 수집
+
+- `git status --porcelain`로 상태를 확인한다.
+- staged 변경은 `git diff --staged`, 이번 작업의 unstaged 변경은 필요한 범위에서 `git diff`로 확인한다.
+- 수정(M)·추가(A)·제거(D)를 구분한다.
+
+### 2. 소유 변경만 선택
+
+- 이번 작업에서 AI가 직접 수정한 파일만 고른다.
+- 기존 변경과 이번 변경이 한 파일에 섞였으면, 확실히 구분할 수 있는 부분만 설명한다.
+- 소유 여부가 불명확하면 "이 변경은 이번 작업분인지 확인 필요"라고 보고하고 임의로 포함하지 않는다.
+
+### 3. 커밋 단위 판단
+
+- 하나의 관심사면 메시지 하나를 제안한다.
+- 여러 기능·리팩터링이 섞였으면 의미 단위로 나눠 커밋할 것을 제안한다.
+- 이슈·티켓 체계를 쓰는 프로젝트면 번호와 제목을 사용자에게 확인한다. 쓰지 않는 프로젝트에서는 묻지 않는다.
+
+### 4. 메시지 작성
+
+기본형:
+
+```text
+[{{분류}}] 짧은 제목
+
+파일 수정
+- 경로: 무엇을 왜 바꿨는지
+
+추가
+- 경로: 무엇을 왜 추가했는지
+
+제거
+- 경로: 무엇을 왜 제거했는지
+```
+
+규칙:
+
+- 제목은 `[{{분류}}] 짧은 제목` 한 줄이며 마침표를 붙이지 않는다.
+- 해당 없는 파일 섹션은 생략한다.
+- 각 파일 설명은 무엇을 바꿨는지와 필요한 경우 이유까지 한 줄로 적는다.
+- 프로젝트 적용 시 `{{분류}}` 후보를 정한다. 다른 제목 규약(예: Conventional Commits)을 쓰는 프로젝트는
+  제목 한 줄만 그 규약으로 바꾸고 본문 구조는 그대로 둔다.
+
+**선택 — 이슈·티켓 체계를 쓰는 프로젝트만**: 제목 다음 줄에 `[{{티켓번호}}] 티켓 제목`을 넣는다.
+체계가 없거나 해당 티켓이 없으면 이 줄을 통째로 생략한다(빈 플레이스홀더를 남기지 않는다).
+
+### 5. 커밋 실행과 보고
+
+- 커밋할 파일과 메시지를 먼저 보고한 뒤 `git commit`을 실행한다.
+- 분리 커밋이면 각 커밋의 메시지와 포함 파일을 구분해 순서대로 실행한다.
+- 소유 여부가 불명확한 변경이 섞여 있으면 커밋하지 말고 사용자에게 먼저 확인한다.
+- 실행 후 커밋 해시와 포함된 파일 수를 보고한다.
+- `git push`는 사용자가 요청하지 않았으면 하지 않는다. 필요해 보이면 "push할까요"라고 묻는다.
+
+## 예시
+
+```text
+[{{분류}}] 작업 종료 절차 통합
+
+파일 수정
+- AGENTS.md: 공통 작업 규칙과 종료 절차 정리
+- {{설정 파일}}: 종료 검사 hook 등록
+
+추가
+- {{새 스크립트}}: 종료 검사 절차 추가
+
+제거
+- {{옛 스크립트}}: 위 스크립트로 대체
+```

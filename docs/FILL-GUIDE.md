@@ -19,15 +19,17 @@ AI에게 코드 작업을 시킬 때 반복되는 3가지 고통을 **문서·ho
 ## 1. 채우는 순서 (의존성 순)
 
 ### ① 플레이스홀더 치환
-- 전 파일의 `{{PROJECT}}`(코드용 약칭, 예: `myapp`), `{{PROJECT_NAME}}`(표시명), `{{언어}}` 등을 실제 값으로.
+- 전 파일의 `{{PROJECT}}`(코드용 약칭, 예: `myapp`), `{{PROJECT_NAME}}`(표시명) 등을 실제 값으로.
 - `docs/projects/_example/` 폴더를 `docs/projects/<your-project>/`로 이름 변경.
 - `<p>.code.md` / `<p>.edges.md` 파일명도 프로젝트 약칭으로(예: `myapp.code.md`).
+- 하위 프로젝트가 하나뿐이면 `docs/projects/<p>/` 중첩을 없애고 `docs/guide/`·`docs/code/`처럼 한 단계 줄여도 된다.
+  줄였다면 `AGENTS.md`의 문서 선택 표와 코드맵의 역방향 매핑 경로도 같이 고친다.
 
 ### ② 공통 규칙과 hook 설정
-- `AGENTS.md`의 언어, 필수 코딩 규칙, 문서 경로 플레이스홀더를 프로젝트 값으로 채운다.
-- `.claude/hooks/finish-check.sh`의 `CODE_EXT` 정규식을 프로젝트 언어 확장자에 맞게 조정한다.
-- `.codex/hooks/finish-check.ps1`의 `$CodeExt` 정규식도 같은 기준으로 조정한다.
-- Codex에서 프로젝트를 trusted로 열고 `.codex/hooks.json`의 `finish-check`를 승인한다. 자세한 절차는 `.codex/README.md`를 따른다.
+- `AGENTS.md`의 필수 코딩 규칙과 문서 경로 플레이스홀더를 프로젝트 값으로 채운다.
+- hook은 조정 없이 바로 동작한다. `.agents/hooks/finish-check.mjs` 상단의 `NON_CODE`에는
+  생성물·자동 생성 경로가 있을 때만 한 줄씩 추가한다(언어 확장자를 나열하지 않는다).
+- Codex를 쓰면 `.codex/README.md`의 절차로 hooks 기능을 켜고 `finish-check`를 승인한다.
 - 승인되지 않는 환경에서는 `AGENTS.md`의 수동 종료 절차를 fallback으로 사용한다.
 
 ### ③ guide/overview.md — 자연어로 "무엇을 하는가"
@@ -37,7 +39,7 @@ AI에게 코드 작업을 시킬 때 반복되는 3가지 고통을 **문서·ho
 - 주요 기능별로 진입점·모델·핵심 클래스를 표로. 줄번호 대신 파일+심볼.
 
 ### ⑤ ★edges.md — 가장 중요. 여기에 시간을 써라★
-- **A 소유권 표**: 외부(API/DB/장비/타시스템)가 만든 read-only 데이터를 모두 적는다. 이게 "버그 시 건드리면 안 되는 것".
+- **A 소유권 표**: 우리가 만들지 않은 read-only 데이터를 모두 적는다. 이게 "버그 시 건드리면 안 되는 것".
 - **B 엣지 표**: "X 고치면 Y 봐라". 직접 호출 + **같은 키/이벤트/포맷 공유**하는 숨은 결합.
 - **C 충돌 표**: 빌드는 통과하나 의미가 깨지는 곳(공유 키 포맷, 단위/스케일 해석).
 - 팁: 처음부터 완벽히 못 채운다. **AI가 작업하다 새 연관/소유권을 발견할 때마다 한 행씩 추가**하게 한다.
@@ -57,7 +59,7 @@ AI에게 코드 작업을 시킬 때 반복되는 3가지 고통을 **문서·ho
 
 ### ⑧ 필수 코딩 규칙과 상세 근거
 - 반드시 지킬 짧은 결론은 `AGENTS.md`의 "필수 코딩 규칙"에 적는다.
-- 이유·올바른 예시·실패 사례가 필요할 때만 `.claude/rules/coding-rules.md`를 채운다.
+- 이유·올바른 예시·실패 사례가 필요할 때만 `docs/coding-rules.md`를 채운다. 절 제목도 프로젝트 규칙에 맞게 바꾼다.
 - 같은 결론을 두 파일에 반복하지 않는다. **AI가 같은 실수를 두 번 하면 AGENTS.md에 검증 가능한 한 줄을 추가한다.**
 
 ---
@@ -81,11 +83,11 @@ AI에게 코드 작업을 시킬 때 반복되는 3가지 고통을 **문서·ho
 - **커밋 전 자기점검**: 비자명한 변경은 `review` skill이 verify 결과·edges C표·plan 수용기준으로 회귀·범위·소유권을 점검한다(발견만, 수정 시 해당 계층 재검증).
 - **검증**: 코드 변경 후 AI가 `verification/verification.md`에서 적용 가능한 Unit → Integration → App(E2E) 명령과 수동 확인을 찾아 수행·보고한다. 미정의 계층은 통과로 간주하지 않는다.
 - **문서화**: 코드가 바뀌고 문서가 안 바뀌면 `finish-check`가 리마인드 → `update-docs` skill.
-- **커밋 메시지**: 작업이 일단락되면 같은 hook이 다음 순서로 `prepare-commit` skill을 안내한다. AI는 실제 커밋을 실행하지 않는다.
-- **Codex hook**: `.codex/hooks.json`이 승인된 환경에서 `.codex/hooks/finish-check.ps1`을 실행한다. 미승인/미지원 환경에서는 `AGENTS.md`의 수동 종료 절차를 따른다.
-- **안전 정책**: Claude permissions와 Codex `.codex/rules/safety.rules`가 `git commit`·`git push`를 보조적으로 차단한다.
+- **커밋**: 작업이 일단락되면 같은 hook이 다음 순서로 `prepare-commit` skill을 안내한다. AI가 대상과 메시지를 보고한 뒤 직접 커밋한다.
+- **Codex hook**: `.codex/hooks.json`이 승인된 환경에서 공용 `.agents/hooks/finish-check.mjs`를 실행한다. 미승인/미지원 환경에서는 `AGENTS.md`의 수동 종료 절차를 따른다.
+- **안전 정책**: AI는 커밋까지 하고 `push`는 요청받을 때만 한다. 프로젝트에서 더 조이려면 Claude `permissions.deny`와 Codex `.codex/rules/safety.rules`에 금지 명령을 추가한다.
 
-사람이 계속 해야 할 것: **도메인 사실 교정**(무엇이 외부 소유인지 등), **검증 신호 제공**(실물/통합 동작 로그), **커밋·외부행동 승인**.
+사람이 계속 해야 할 것: **도메인 사실 교정**(무엇이 외부 소유인지 등), **검증 신호 제공**(AI가 직접 못 얻는 동작 로그), **저장소 밖으로 나가는 행동 승인**(push·배포 등).
 
 ---
 

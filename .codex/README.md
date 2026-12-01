@@ -11,6 +11,9 @@ Codex는 `.agents/skills/*/SKILL.md`를 직접 읽는다: `plan`·`review`·`upd
 ## Stop hook 활성화
 
 `.codex/hooks.json`은 `.agents/hooks/finish-check.mjs`를 호출한다(Node 18+ 필요, 셸 비종속).
+Codex는 hook을 세션 cwd에서 실행하므로, command는 상대 경로 대신 `node -e`로 git 루트를 찾아 스크립트를 불러온다.
+하위 디렉터리에서 세션을 열어도 동작하고, git 저장소가 아니면 조용히 종료한다.
+`$(git rev-parse --show-toplevel)` 같은 셸 문법을 쓰지 않는 이유는 hook을 실행하는 셸(특히 Windows)이 문서화돼 있지 않기 때문이다.
 다음 조건을 모두 만족해야 실행된다.
 
 1. `~/.codex/config.toml`에서 hooks 기능을 켠다.

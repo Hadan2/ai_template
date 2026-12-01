@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// finish-check — 작업 종료 전 "문서 동기화 검토 → 커밋 메시지 제안"을 순서대로 리마인드한다.
+// finish-check — 작업 종료 전 "문서 동기화 검토 → 커밋"을 순서대로 리마인드한다.
 //
 // 이 파일이 Stop hook의 유일한 원본이다. Claude Code와 Codex가 같은 스크립트를 호출한다.
 // - 셸 비종속: sh/PowerShell을 쓰지 않으므로 Windows/macOS/Linux에서 같은 명령으로 동작한다.

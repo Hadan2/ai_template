@@ -51,9 +51,9 @@
 5. 비자명한 변경은 커밋 전 `review` skill로 회귀·범위·소유권을 자기 점검한다. review에서 수정이 발생하면 해당 검증 계층을 재실행한다.
 6. 동작·구조·규약이 바뀌면 `update-docs` skill로 영향 문서를 갱신한다.
 7. 종료 전 `git status --porcelain`로 변경 파일을 확인한다.
-8. 작업이 일단락되면 `prepare-commit` skill로 **이번 작업분만** 커밋 메시지를 제안한다.
+8. 작업이 일단락되면 `prepare-commit` skill로 커밋 대상과 메시지를 보고한 뒤 **이번 작업분만** 커밋한다.
 
-**워크플로우는 규모에 맞춰 탄다.** 작은 변경은 `구현 → 해당 계층 verify → 커밋 제안`으로 충분하고,
+**워크플로우는 규모에 맞춰 탄다.** 작은 변경은 `구현 → 해당 계층 verify → 커밋`으로 충분하고,
 plan·review는 조건이 맞거나 사용자가 `/plan`·`/review`로 부를 때 수행한다. 각 단계는 AI가 제안하고 사용자가 켜고 끈다.
 사용자가 생략을 지시하면 사유를 한 줄 남기고 건너뛴다(몰래 스킵 금지, 이유 있는 생략은 허용).
 
@@ -78,10 +78,10 @@ plan·review는 조건이 맞거나 사용자가 `/plan`·`/review`로 부를 �
 
 ## Skill과 hook
 
-- **Skill**은 의미 판단이 필요한 반복 절차다. 착수 계획은 `plan`, 커밋 전 자기점검은 `review`, 문서 동기화는 `update-docs`, 커밋 메시지 작성은 `prepare-commit`을 사용한다.
+- **Skill**은 의미 판단이 필요한 반복 절차다. 착수 계획은 `plan`, 커밋 전 자기점검은 `review`, 문서 동기화는 `update-docs`, 커밋은 `prepare-commit`을 사용한다.
 - Skill 원본은 `.agents/skills/*/SKILL.md`다. 하네스별 skill 파일은 원본을 가리키는 래퍼이며 절차를 복제하지 않는다.
 - Skill은 저장소 자산(`edges`·`verification`·`plan` 문서)만으로 완결되게 쓴다. 특정 하네스의 내장 도구에 의존하지 않는다(있으면 선택적 강화).
-- **Hook**은 고정된 시점의 기계적 검사다. Stop 시 `finish-check`가 문서 동기화와 커밋 제안 누락을 확인한다.
+- **Hook**은 고정된 시점의 기계적 검사다. Stop 시 `finish-check`가 문서 동기화와 커밋 누락을 확인한다.
 - Hook 원본은 `.agents/hooks/finish-check.mjs` 하나이며 모든 하네스가 이 스크립트를 공유한다. 하네스별 설정 파일은 호출만 한다.
 - Hook이 실행되지 않는 환경에서도 위 "코드 작업 절차"의 종료 검사를 수동으로 수행한다.
 

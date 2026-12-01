@@ -1,4 +1,4 @@
 interface:
   display_name: "커밋 준비"
-  short_description: "커밋하지 않고 커밋 메시지만 준비한다."
-  default_prompt: "$prepare-commit으로 이번 작업분의 커밋 메시지만 제안한다."
+  short_description: "이번 작업분만 골라 커밋 메시지를 작성하고 커밋한다."
+  default_prompt: "$prepare-commit으로 커밋 대상과 메시지를 보고한 뒤 이번 작업분만 커밋한다. push는 요청 시에만 한다."

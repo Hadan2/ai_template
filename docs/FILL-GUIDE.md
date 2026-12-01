@@ -82,7 +82,7 @@ AI에게 코드 작업을 시킬 때 반복되는 3가지 고통을 **문서·ho
 - **버그 점검**: "D 버그 점검해줘". 코드로 범인이 안 잡히면 AI가 단정 않고 로그를 심어 요청한다.
 - **커밋 전 자기점검**: 비자명한 변경은 `review` skill이 verify 결과·edges C표·plan 수용기준으로 회귀·범위·소유권을 점검한다(발견만, 수정 시 해당 계층 재검증).
 - **검증**: 코드 변경 후 AI가 `verification/verification.md`에서 적용 가능한 Unit → Integration → App(E2E) 명령과 수동 확인을 찾아 수행·보고한다. 미정의 계층은 통과로 간주하지 않는다.
-- **문서화**: 코드가 바뀌고 문서가 안 바뀌면 `finish-check`가 리마인드 → `update-docs` skill.
+- **문서화**: 코드가 바뀌고 `docs/` 아래 문서가 안 바뀌면 `finish-check`가 리마인드 → `update-docs` skill. 루트 `README.md` 등 `docs/` 밖 `.md` 변경은 문서 갱신으로 치지 않는다.
 - **커밋**: 작업이 일단락되면 같은 hook이 다음 순서로 `prepare-commit` skill을 안내한다. AI가 대상과 메시지를 보고한 뒤 직접 커밋한다.
 - **Codex hook**: `.codex/hooks.json`이 승인된 환경에서 공용 `.agents/hooks/finish-check.mjs`를 실행한다. 미승인/미지원 환경에서는 `AGENTS.md`의 수동 종료 절차를 따른다.
 - **안전 정책**: AI는 커밋까지 하고 `push`는 요청받을 때만 한다. 프로젝트에서 더 조이려면 Claude `permissions.deny`와 Codex `.codex/rules/safety.rules`에 금지 명령을 추가한다.

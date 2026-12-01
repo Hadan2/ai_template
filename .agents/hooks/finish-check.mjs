@@ -29,7 +29,9 @@ const NON_CODE = [
 ];
 
 // 문서로 볼 경로. 이 중 하나라도 바뀌었으면 "문서 미갱신" 신호를 보내지 않는다.
-const IS_DOC = [/(^|\/)docs\//, /\.md$/i];
+// update-docs의 갱신 대상(역방향 매핑)은 docs/ 아래에만 있다. 루트 README·AGENTS.md·SKILL.md 같은
+// 다른 .md 변경은 문서 동기화로 보지 않는다.
+const IS_DOC = [/(^|\/)docs\//];
 // ────────────────────────────────────────────────────────────────────
 
 const matchesAny = (patterns, value) => patterns.some((re) => re.test(value));

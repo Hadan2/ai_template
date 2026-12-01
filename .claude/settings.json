@@ -2,9 +2,6 @@
   "permissions": {
     "allow": [
       "Bash(git commit:*)"
-    ],
-    "deny": [
-      "Bash(git push:*)"
     ]
   },
   "hooks": {
